@@ -26,12 +26,6 @@ interface HourlyEntry {
   temperature: number;
 }
 
-/** Number of supported cities in the mock data set */
-const SUPPORTED_CITY_COUNT = 5;
-
-/** Number of days in the extended forecast */
-const FORECAST_DAYS = 5;
-
 /** Number of hours in a full day */
 const HOURS_IN_DAY = 24;
 
@@ -40,9 +34,6 @@ const COMPASS_DIRECTIONS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'] as const
 
 /** Degrees per compass sector */
 const DEGREES_PER_SECTOR = 45;
-
-/** Half-sector offset for rounding to nearest direction */
-const HALF_SECTOR = 22.5;
 
 /** Full rotation in degrees */
 const FULL_ROTATION = 360;

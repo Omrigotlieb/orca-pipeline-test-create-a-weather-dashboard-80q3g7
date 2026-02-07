@@ -7,9 +7,7 @@ import {
   getWeatherIcon,
   getWindDirection,
 } from './weatherData';
-
-/** Number of hourly data points to render on the chart */
-const HOURLY_DATA_POINTS = 24;
+import { initTheme, toggleDarkMode } from './theme';
 
 /** Reference to the root container element for the dashboard */
 let dashboardContainer: HTMLElement | null = null;
@@ -87,6 +85,20 @@ export function renderDashboard(container: HTMLElement): void {
   dashboard.appendChild(hourlyChart);
 
   container.appendChild(dashboard);
+
+  // Initialize theme and wire up dark mode toggle
+  initTheme();
+  darkModeToggle.addEventListener('click', () => {
+    toggleDarkMode();
+  });
+
+  // Wire up city search input
+  searchInput.addEventListener('input', () => {
+    const results = handleCitySearch(searchInput.value);
+    if (results.length === 1) {
+      updateCityWeather(results[0]);
+    }
+  });
 }
 
 /**
